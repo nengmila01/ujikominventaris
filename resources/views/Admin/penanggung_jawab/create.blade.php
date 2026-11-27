@@ -77,7 +77,7 @@
                 <div>
                     <label for="nip_nutpk" class="mb-2 block text-sm font-semibold text-slate-700">
                         NIP/NUPTK
-                        <span class="font-normal text-slate-400">(Opsional)</span>
+                        <span class="font-normal text-slate-400"></span>
                     </label>
                     <input id="nip_nutpk" name="nip_nutpk" type="text" value="{{ old('nip_nutpk') }}" maxlength="255"
                         placeholder="Masukkan NIP atau NUPTK jika ada"

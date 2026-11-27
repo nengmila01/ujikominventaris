@@ -1,0 +1,345 @@
+@extends('layouts.app')
+
+@section('content')
+
+<div class="min-h-screen bg-slate-50 p-6">
+
+    {{-- HEADER --}}
+    <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+            <div class="mb-2 flex items-center gap-2 text-sm text-slate-500">
+                <span>Transaksi</span>
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+                <span class="font-medium text-blue-600">Pengembalian</span>
+            </div>
+
+            <h1 class="text-2xl font-bold text-slate-800">
+                Data Pengembalian
+            </h1>
+
+            <p class="mt-1 text-sm text-slate-500">
+                Kelola dan pantau transaksi pengembalian barang inventaris.
+            </p>
+        </div>
+
+        <a href="{{ route('admin.pengembalians.create') }}"
+           class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">
+            <i class="fa-solid fa-plus"></i>
+            Tambah Pengembalian
+        </a>
+    </div>
+
+    {{-- NOTIFIKASI SUKSES --}}
+    @if(session('success'))
+        <div class="mb-5 flex items-center gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700">
+            <i class="fa-solid fa-circle-check text-lg"></i>
+            {{ session('success') }}
+        </div>
+    @endif
+
+    {{-- NOTIFIKASI ERROR --}}
+    @if($errors->any())
+        <div class="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+            <ul class="list-inside list-disc">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    {{-- RINGKASAN --}}
+    <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+        {{-- TOTAL PENGEMBALIAN --}}
+        <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-slate-500">Total Pengembalian</p>
+                    <h2 class="mt-2 text-2xl font-bold text-slate-800">
+                        {{ $pengembalians->count() }}
+                    </h2>
+                    <p class="mt-1 text-xs text-slate-400">Transaksi tercatat</p>
+                </div>
+
+                <div class="rounded-xl bg-blue-50 p-3 text-blue-600">
+                    <i class="fa-solid fa-rotate-left text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+        {{-- BARANG DIKEMBALIKAN --}}
+        <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-slate-500">Barang Dikembalikan</p>
+                    <h2 class="mt-2 text-2xl font-bold text-slate-800">
+                        {{ $pengembalians->sum(fn($item) => $item->peminjaman->jumlah ?? 0) }}
+                    </h2>
+                    <p class="mt-1 text-xs text-slate-400">Total unit barang</p>
+                </div>
+
+                <div class="rounded-xl bg-indigo-50 p-3 text-indigo-600">
+                    <i class="fa-solid fa-box-open text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+        {{-- TOTAL DENDA --}}
+        <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-slate-500">Total Denda</p>
+                    <h2 class="mt-2 text-2xl font-bold text-red-600">
+                        Rp{{ number_format($pengembalians->sum('total_denda'), 0, ',', '.') }}
+                    </h2>
+                    <p class="mt-1 text-xs text-slate-400">Akumulasi seluruh denda</p>
+                </div>
+
+                <div class="rounded-xl bg-red-50 p-3 text-red-600">
+                    <i class="fa-solid fa-money-bill-wave text-xl"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    {{-- TABEL PENGEMBALIAN --}}
+    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+
+        {{-- HEADER TABEL --}}
+        <div class="flex flex-col justify-between gap-2 border-b border-slate-200 p-5 sm:flex-row sm:items-center">
+            <div>
+                <h2 class="font-bold text-slate-800">Daftar Pengembalian</h2>
+                <p class="mt-1 text-sm text-slate-500">
+                    Informasi lengkap transaksi pengembalian barang.
+                </p>
+            </div>
+
+            <span class="text-sm text-slate-500">
+                {{ $pengembalians->count() }} data ditampilkan
+            </span>
+        </div>
+
+        {{-- ISI TABEL --}}
+        <div class="w-full overflow-x-auto">
+            <table class="w-full min-w-[1050px] text-left text-sm">
+
+                <thead class="bg-slate-100 text-slate-600">
+                    <tr>
+                        <th class="px-3 py-4 font-semibold">No</th>
+                        <th class="px-3 py-4 font-semibold">No Transaksi</th>
+                        <th class="px-3 py-4 font-semibold">Nama Barang</th>
+                        <th class="px-3 py-4 font-semibold">Peminjam</th>
+                        <th class="px-3 py-4 font-semibold">Tanggal Kembali</th>
+                        <th class="px-3 py-4 font-semibold">Kondisi</th>
+                        <th class="px-3 py-4 font-semibold">Denda Terlambat</th>
+                        <th class="px-3 py-4 font-semibold">Denda Kerusakan</th>
+                        <th class="px-3 py-4 font-semibold">Total Denda</th>
+                        <th class="px-3 py-4 text-center font-semibold">Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-slate-100">
+
+                    @forelse($pengembalians as $item)
+
+                        <tr class="transition hover:bg-blue-50/40">
+
+                            {{-- NOMOR --}}
+                            <td class="px-3 py-4 text-slate-500">
+                                {{ $loop->iteration }}
+                            </td>
+
+                            {{-- NO TRANSAKSI --}}
+                            <td class="px-3 py-4 font-semibold text-blue-600">
+                                {{ $item->peminjaman->no_transaksi ?? '-' }}
+                            </td>
+
+                            {{-- NAMA BARANG --}}
+                            <td class="px-3 py-4">
+                                <div class="font-medium text-slate-700">
+                                    {{ $item->peminjaman->barang->nama_barang ?? '-' }}
+                                </div>
+                                <div class="mt-1 text-xs text-slate-400">
+                                    Jumlah: {{ $item->peminjaman->jumlah ?? 0 }} unit
+                                </div>
+                            </td>
+
+                            {{-- PEMINJAM --}}
+                            <td class="px-3 py-4 text-slate-700">
+                                {{ $item->peminjaman->peminjam ?? '-' }}
+                            </td>
+
+                            {{-- TANGGAL KEMBALI --}}
+                            <td class="whitespace-nowrap px-3 py-4 text-slate-600">
+                                <i class="fa-regular fa-calendar mr-1 text-blue-500"></i>
+                                {{ $item->tanggal_kembali ? $item->tanggal_kembali->format('d-m-Y') : '-' }}
+                            </td>
+
+                            {{-- KONDISI --}}
+                            <td class="px-3 py-4">
+                                @php
+                                    $namaKondisi = $item->kondisi->nama_kondisi ?? '-';
+                                    $kondisiLower = strtolower(trim($namaKondisi));
+                                @endphp
+
+                                <span class="inline-flex whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold
+                                    {{ $kondisiLower == 'baik'
+                                        ? 'bg-green-50 text-green-700'
+                                        : ($kondisiLower == 'rusak berat' || $kondisiLower == 'tidak layak dipakai'
+                                            ? 'bg-red-50 text-red-700'
+                                            : ($kondisiLower == 'rusak ringan'
+                                                ? 'bg-amber-50 text-amber-700'
+                                                : 'bg-slate-100 text-slate-600')) }}">
+                                    {{ $namaKondisi }}
+                                </span>
+                            </td>
+
+                            {{-- DENDA KETERLAMBATAN --}}
+                            <td class="whitespace-nowrap px-3 py-4 text-slate-600">
+                                Rp{{ number_format($item->denda_keterlambatan ?? 0, 0, ',', '.') }}
+                            </td>
+
+                            {{-- DENDA KERUSAKAN --}}
+                            <td class="whitespace-nowrap px-3 py-4 text-slate-600">
+                                Rp{{ number_format($item->denda_kerusakan ?? 0, 0, ',', '.') }}
+                            </td>
+
+                            {{-- TOTAL DENDA --}}
+                            <td class="whitespace-nowrap px-3 py-4">
+                                <span class="inline-flex rounded-lg bg-red-50 px-3 py-2 font-bold text-red-600">
+                                    Rp{{ number_format($item->total_denda ?? 0, 0, ',', '.') }}
+                                </span>
+                            </td>
+
+                            {{-- AKSI --}}
+                            <td class="px-3 py-4">
+                                <div class="flex items-center justify-center gap-2">
+
+                                    <a href="{{ route('admin.pengembalians.edit', $item->id) }}"
+                                       class="rounded-lg bg-yellow-50 px-3 py-2 text-yellow-600 transition hover:bg-yellow-100"
+                                       title="Edit">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </a>
+
+                                    <button type="button"
+                                            onclick="openDeleteModal('{{ route('admin.pengembalians.destroy', $item->id) }}')"
+                                            class="rounded-lg bg-red-50 px-3 py-2 text-red-600 transition hover:bg-red-100"
+                                            title="Hapus">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                    @empty
+
+                        <tr>
+                            <td colspan="10" class="px-3 py-14 text-center">
+                                <div class="flex flex-col items-center">
+                                    <i class="fa-solid fa-box-open mb-3 text-4xl text-slate-300"></i>
+
+                                    <p class="font-semibold text-slate-600">
+                                        Belum Ada Data Pengembalian
+                                    </p>
+
+                                    <p class="mt-1 text-sm text-slate-400">
+                                        Data pengembalian yang ditambahkan akan muncul di sini.
+                                    </p>
+                                </div>
+                            </td>
+                        </tr>
+
+                    @endforelse
+
+                </tbody>
+            </table>
+        </div>
+
+        {{-- FOOTER TABEL --}}
+        <div class="border-t border-slate-100 bg-white px-5 py-4">
+            <p class="text-xs text-slate-400">
+                Inventaris SMAKNIS &copy; {{ date('Y') }}
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+{{-- MODAL HAPUS --}}
+<div id="deleteModal"
+     class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+
+    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+
+        <div class="mb-4 flex items-center gap-3">
+            <div class="rounded-full bg-red-50 p-3 text-red-600">
+                <i class="fa-solid fa-trash text-xl"></i>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold text-slate-800">
+                    Hapus Pengembalian?
+                </h3>
+                <p class="text-sm text-slate-500">
+                    Konfirmasi penghapusan data.
+                </p>
+            </div>
+        </div>
+
+        <p class="mb-6 text-sm text-slate-600">
+            Apakah kamu yakin ingin menghapus data pengembalian ini?
+            Tindakan ini akan membatalkan pencatatan pengembalian barang.
+        </p>
+
+        <div class="flex justify-end gap-3">
+
+            <button type="button"
+                    onclick="closeDeleteModal()"
+                    class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-100">
+                Batal
+            </button>
+
+            <form id="deleteForm" method="POST">
+                @csrf
+                @method('DELETE')
+
+                <button type="submit"
+                        class="rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700">
+                    Ya, Hapus
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+</div>
+
+{{-- JAVASCRIPT MODAL --}}
+<script>
+    function openDeleteModal(url) {
+        document.getElementById('deleteForm').action = url;
+
+        const modal = document.getElementById('deleteModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeDeleteModal() {
+        const modal = document.getElementById('deleteModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    document.getElementById('deleteModal').addEventListener('click', function(event) {
+        if (event.target === this) {
+            closeDeleteModal();
+        }
+    });
+</script>
+
+@endsection

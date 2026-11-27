@@ -27,29 +27,71 @@
                 extend: {
                     colors: {
                         brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            500: '#4f46e5',
-                            600: '#4338ca',
-                            700: '#3730a3',
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
                         }
                     },
                     fontFamily: {
                         sans: ['Figtree', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'blue-soft': '0 4px 20px rgba(37, 99, 235, 0.08)',
                     }
                 }
             }
         }
     </script>
 
+    <!-- Alpine.js Collapse Plugin -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+
     <!-- Alpine.js Core -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
-    <!-- Alpine.js Collapse Plugin -->
-    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+    <!-- Custom Style -->
+    <style>
+        [x-cloak] {
+            display: none !important;
+        }
+
+        body {
+            font-family: 'Figtree', sans-serif;
+        }
+
+        ::selection {
+            background: #bfdbfe;
+            color: #1e3a8a;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #eff6ff;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #93c5fd;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+    </style>
 </head>
 
-<body class="min-h-screen bg-slate-50 font-sans antialiased text-slate-700">
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-slate-50 to-white font-sans antialiased text-slate-700">
 
     <!-- Sidebar -->
     @include('layouts.sidebar')
@@ -57,21 +99,24 @@
     <!-- Main Content Wrapper -->
     <div class="ml-64 flex min-h-screen min-w-0 flex-col">
 
+        <!-- Navigation / Header -->
         @include('layouts.navigation')
 
         <!-- Main Content -->
         <main class="min-w-0 flex-1 p-4 pb-24 sm:p-6 sm:pb-24 lg:p-8 lg:pb-24">
+
             <div class="mx-auto w-full max-w-7xl">
+
                 @yield('content')
+
             </div>
+
         </main>
 
     </div>
 
-    <!-- Footer tetap di bawah layar -->
+    <!-- Footer -->
     @include('layouts.footer')
-
-    </div>
 
 </body>
 

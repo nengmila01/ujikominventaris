@@ -1,438 +1,269 @@
 @php
     $masterDataActive = request()->routeIs(
-        'admin.barang.*',
+        'admin.barangs.*',
         'admin.kategori.*',
-        'admin.role.*',
         'admin.lokasi.*',
-        'admin.suplier.*',
-        'admin.unit.*',
+        'admin.suppliers.*',
+        'admin.units.*',
         'admin.penanggung_jawab.*',
+        'admin.kondisi_barang.*',
+        'admin.tarif-dendas.*',
     );
 @endphp
 
-<aside
-    class="fixed inset-y-0 left-0 z-40 flex h-screen w-64 flex-col
-    overflow-hidden border-r border-blue-100 bg-white
-    shadow-[8px_0_30px_rgba(37,99,235,0.04)]">
+<aside class="fixed inset-y-0 left-0 z-40 flex h-screen w-64 flex-col overflow-hidden bg-[#102B59] text-white shadow-xl">
 
-    {{-- ========================================= --}}
     {{-- DEKORASI --}}
-    {{-- ========================================= --}}
+    <div class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-blue-400/10 blur-3xl"></div>
 
-    <div class="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-blue-100/60 blur-3xl"></div>
-
-
-    {{-- ========================================= --}}
     {{-- HEADER --}}
-    {{-- ========================================= --}}
-
-    <div class="relative shrink-0 border-b border-blue-100 px-5 py-5">
-
-        <a href="{{ route('admin.dashboard') }}" class="group flex items-center gap-3">
+    <div class="relative border-b border-white/10 px-5 py-6">
+        <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
 
             <div
-                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl
-                bg-blue-600 shadow-lg shadow-blue-200/70 transition duration-300
-                group-hover:scale-105 group-hover:-rotate-3">
-
-                <i class="fa-solid fa-boxes-stacked text-lg text-white"></i>
-
+                class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-400 to-blue-600 shadow-lg shadow-blue-500/30">
+                <i class="fa-solid fa-boxes-stacked text-xl text-white"></i>
             </div>
 
-            <div class="min-w-0">
-
-                <h1 class="truncate text-sm font-extrabold tracking-tight text-slate-800">
-
-                    SMAKNIS <span class="text-blue-600">Inventaris</span>
-
+            <div>
+                <h1 class="text-sm font-extrabold tracking-wide">
+                    SMAKNIS <span class="text-blue-400">Inventaris</span>
                 </h1>
 
-                <p class="mt-1 text-[9px] font-semibold uppercase tracking-[1.5px] text-slate-400">
-
+                <p class="mt-1 text-[9px] font-medium uppercase tracking-[1.5px] text-blue-200/60">
                     Asset Management System
-
                 </p>
-
             </div>
 
         </a>
-
     </div>
 
+    {{-- NAVIGATION --}}
+    <nav class="relative flex-1 space-y-6 overflow-y-auto px-3 py-6">
 
-    {{-- ========================================= --}}
-    {{-- MENU NAVIGATION --}}
-    {{-- ========================================= --}}
-
-    <nav class="relative flex-1 space-y-6 overflow-y-auto overscroll-contain px-3 py-5">
-
-        {{-- ========================================= --}}
-        {{-- DASHBOARD --}}
-        {{-- ========================================= --}}
-
+        {{-- MENU UTAMA --}}
         <div>
-
-            <p class="mb-2 px-3 text-[10px] font-bold uppercase tracking-[1.8px] text-slate-400">
-
+            <p class="mb-3 px-3 text-[10px] font-bold uppercase tracking-[1.8px] text-blue-300/60">
                 Menu Utama
-
             </p>
 
             <a href="{{ route('admin.dashboard') }}"
                 class="group relative flex items-center gap-3 rounded-xl px-3 py-3 text-xs transition-all duration-200
                 {{ request()->routeIs('admin.dashboard')
-                    ? 'bg-blue-50 font-bold text-blue-700 shadow-sm'
-                    : 'font-medium text-slate-500 hover:bg-blue-50/70 hover:text-blue-600' }}">
-
-                @if (request()->routeIs('admin.dashboard'))
-                    <span class="absolute inset-y-2 left-0 w-1 rounded-r-full bg-blue-600"></span>
-                @endif
+                    ? 'bg-blue-500 text-white font-bold shadow-lg shadow-blue-950/20'
+                    : 'text-blue-100/80 hover:bg-white/10 hover:text-white' }}">
 
                 <span
-                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg
-                    {{ request()->routeIs('admin.dashboard')
-                        ? 'bg-blue-600 text-white shadow-md shadow-blue-200'
-                        : 'bg-slate-100 text-slate-500 group-hover:bg-blue-100 group-hover:text-blue-600' }}">
-
-                    <i class="fa-solid fa-house text-xs"></i>
-
+                    class="flex h-9 w-9 items-center justify-center rounded-lg
+                    {{ request()->routeIs('admin.dashboard') ? 'bg-white/20' : 'bg-white/5 group-hover:bg-white/10' }}">
+                    <i class="fa-solid fa-house text-sm"></i>
                 </span>
 
                 <span class="flex-1">Dashboard</span>
 
                 @if (request()->routeIs('admin.dashboard'))
-                    <i class="fa-solid fa-circle text-[6px] text-blue-500"></i>
+                    <i class="fa-solid fa-circle text-[6px] text-white"></i>
                 @endif
-
             </a>
-
         </div>
 
-
-        {{-- ========================================= --}}
         {{-- MASTER DATA --}}
-        {{-- SATU-SATUNYA DROPDOWN --}}
-        {{-- ========================================= --}}
-
         <div x-data="{ open: @js($masterDataActive) }">
 
             <button type="button" @click="open = !open"
-                class="flex w-full items-center justify-between rounded-lg px-3 py-2 text-[10px] font-extrabold uppercase tracking-[1.6px] transition-colors
-                {{ $masterDataActive ? 'text-blue-600' : 'text-slate-400 hover:text-slate-600' }}">
+                class="mb-3 flex w-full items-center justify-between rounded-lg px-3 py-2 text-[10px] font-extrabold uppercase tracking-[1.6px]
+                {{ $masterDataActive ? 'text-blue-300' : 'text-blue-300/60 hover:text-white' }}">
 
                 <span class="flex items-center gap-2">
-
-                    <i class="fa-solid fa-database text-[10px]"></i>
-
+                    <i class="fa-solid fa-database"></i>
                     Master Data
-
                 </span>
 
-                <i class="fa-solid fa-chevron-down text-[9px] transition-transform duration-200"
-                    :class="open ? 'rotate-180 text-blue-500' : ''"></i>
-
+                <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"
+                    :class="open ? 'rotate-180' : ''"></i>
             </button>
 
+            <div x-show="open" x-collapse class="space-y-1">
 
-            <div x-show="open" x-collapse class="mt-1 space-y-1">
+                @php
+                    $masterMenus = [
+                        [
+                            'Kelola Kondisi Barang',
+                            'fa-shield-halved',
+                            route('admin.kondisi_barang.index'),
+                            'admin.kondisi_barang.*',
+                        ],
 
+                        [
+                            'Kelola Tarif Denda',
+                            'fa-money-bill-wave',
+                            route('admin.tarif-dendas.index'),
+                            'admin.tarif-dendas.*',
+                        ],
 
-                {{-- DATA BARANG --}}
-                <a href="#"
-                    class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium text-slate-500 transition-all duration-200 hover:translate-x-0.5 hover:bg-blue-50 hover:text-blue-600">
+                        ['Kelola Lokasi Ruang', 'fa-location-dot', route('admin.lokasi.index'), 'admin.lokasi.*'],
 
-                    <i
-                        class="fa-solid fa-boxes-stacked w-4 text-center text-[11px] text-slate-400 group-hover:text-blue-500"></i>
+                        [
+                            'Penanggung Jawab Ruangan',
+                            'fa-user-tie',
+                            route('admin.penanggung_jawab.index'),
+                            'admin.penanggung_jawab.*',
+                        ],
 
-                    <span class="flex-1">Kelola Data Barang</span>
+                        ['Kelola Kategori', 'fa-layer-group', route('admin.kategori.index'), 'admin.kategori.*'],
 
-                </a>
+                        ['Kelola Supplier', 'fa-truck-field', route('admin.suppliers.index'), 'admin.suppliers.*'],
 
+                        ['Kelola Unit', 'fa-grip', route('admin.units.index'), 'admin.units.*'],
+                    ];
+                @endphp
 
-                {{-- KONDISI BARANG --}}
-                <a href="#"
-                    class="group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs transition-all duration-200
-                    {{ request()->routeIs('admin.kondisi.*')
-                        ? 'bg-blue-50 font-bold text-blue-700'
-                        : 'font-medium text-slate-500 hover:translate-x-0.5 hover:bg-blue-50 hover:text-blue-600' }}">
+                @foreach ($masterMenus as $menu)
+                    <a href="{{ $menu[2] }}"
+                        class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs transition-all duration-200
+                        {{ request()->routeIs($menu[3])
+                            ? 'bg-blue-500/20 font-bold text-blue-300'
+                            : 'text-blue-100/70 hover:translate-x-1 hover:bg-white/10 hover:text-white' }}">
 
-                    @if (request()->routeIs('admin.kondisi.*'))
-                        <span class="absolute inset-y-2 left-0 w-1 rounded-r-full bg-blue-600"></span>
-                    @endif
+                        <i
+                            class="fa-solid {{ $menu[1] }} w-5 text-center text-[11px]
+                            {{ request()->routeIs($menu[3]) ? 'text-blue-300' : 'text-blue-300/50 group-hover:text-blue-300' }}"></i>
 
-                    <i
-                        class="fa-solid fa-shield-halved w-4 text-center text-[11px]
-                        {{ request()->routeIs('admin.kondisi.*') ? 'text-blue-600' : 'text-slate-400 group-hover:text-blue-500' }}"></i>
-
-                    <span class="flex-1">Kelola Kondisi Barang</span>
-
-                </a>
-
-
-                {{-- LOKASI RUANG --}}
-                <a href="{{ route('admin.lokasi.index') }}"
-                    class="group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs transition-all duration-200
-                    {{ request()->routeIs('admin.lokasi.*')
-                        ? 'bg-blue-50 font-bold text-blue-700'
-                        : 'font-medium text-slate-500 hover:translate-x-0.5 hover:bg-blue-50 hover:text-blue-600' }}">
-
-                    @if (request()->routeIs('admin.lokasi.*'))
-                        <span class="absolute inset-y-2 left-0 w-1 rounded-r-full bg-blue-600"></span>
-                    @endif
-
-                    <i
-                        class="fa-solid fa-location-dot w-4 text-center text-[11px]
-                        {{ request()->routeIs('admin.lokasi.*') ? 'text-blue-600' : 'text-slate-400 group-hover:text-blue-500' }}"></i>
-
-                    <span class="flex-1">Kelola Lokasi Ruang</span>
-
-                </a>
-
-
-                {{-- PENANGGUNG JAWAB RUANGAN --}}
-                <a href="{{ route('admin.penanggung_jawab.index') }}"
-                    class="group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs transition-all duration-200
-                    {{ request()->routeIs('admin.penanggung_jawab.*')
-                        ? 'bg-blue-50 font-bold text-blue-700'
-                        : 'font-medium text-slate-500 hover:translate-x-0.5 hover:bg-blue-50 hover:text-blue-600' }}">
-
-                    @if (request()->routeIs('admin.penanggung_jawab.*'))
-                        <span class="absolute inset-y-2 left-0 w-1 rounded-r-full bg-blue-600"></span>
-                    @endif
-
-                    <i
-                        class="fa-regular fa-circle-user w-4 text-center text-[11px]
-                        {{ request()->routeIs('admin.penanggung_jawab.*')
-                            ? 'text-blue-600'
-                            : 'text-slate-400 group-hover:text-blue-500' }}"></i>
-
-                    <span class="flex-1">Penanggung Jawab Ruangan</span>
-
-                </a>
-
-
-                {{-- KATEGORI --}}
-                <a href="{{ route('admin.kategori.index') }}"
-                    class="group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs transition-all duration-200
-                    {{ request()->routeIs('admin.kategori.*')
-                        ? 'bg-blue-50 font-bold text-blue-700'
-                        : 'font-medium text-slate-500 hover:translate-x-0.5 hover:bg-blue-50 hover:text-blue-600' }}">
-
-                    @if (request()->routeIs('admin.kategori.*'))
-                        <span class="absolute inset-y-2 left-0 w-1 rounded-r-full bg-blue-600"></span>
-                    @endif
-
-                    <i
-                        class="fa-solid fa-layer-group w-4 text-center text-[11px]
-                        {{ request()->routeIs('admin.kategori.*') ? 'text-blue-600' : 'text-slate-400 group-hover:text-blue-500' }}"></i>
-
-                    <span class="flex-1">Kelola Kategori</span>
-
-                </a>
-
-
-                {{-- SUPPLIER --}}
-                <a href="#"
-                    class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium text-slate-500 transition-all duration-200 hover:translate-x-0.5 hover:bg-blue-50 hover:text-blue-600">
-
-                    <i
-                        class="fa-solid fa-truck-field w-4 text-center text-[11px] text-slate-400 group-hover:text-blue-500"></i>
-
-                    <span class="flex-1">Kelola Supplier</span>
-
-                </a>
-
-
-                {{-- SATUAN UNIT --}}
-                <a href="#"
-                    class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium text-slate-500 transition-all duration-200 hover:translate-x-0.5 hover:bg-blue-50 hover:text-blue-600">
-
-                    <i
-                        class="fa-solid fa-grip w-4 text-center text-[11px] text-slate-400 group-hover:text-blue-500"></i>
-
-                    <span class="flex-1">Kelola Unit</span>
-
-                </a>
+                        <span>{{ $menu[0] }}</span>
+                    </a>
+                @endforeach
 
             </div>
-
         </div>
 
-
-        {{-- ========================================= --}}
         {{-- TRANSAKSI --}}
-        {{-- TANPA DROPDOWN --}}
-        {{-- ========================================= --}}
-
         <div>
-
-            <p class="mb-2 px-3 text-[10px] font-extrabold uppercase tracking-[1.6px] text-slate-400">
-
+            <p class="mb-3 px-3 text-[10px] font-extrabold uppercase tracking-[1.6px] text-blue-300/60">
                 Transaksi
-
             </p>
 
+            @php
+                $transactions = [
+                    ['Kelola Data Barang', 'fa-boxes-stacked', route('admin.barangs.index'), 'admin.barangs.*'],
+
+                    [
+                        'Barang Masuk',
+                        'fa-arrow-right-to-bracket',
+                        route('admin.barang_masuks.index'),
+                        'admin.barang_masuks.*',
+                    ],
+
+                    [
+                        'Barang Keluar',
+                        'fa-arrow-right-from-bracket',
+                        route('admin.barang_keluars.index'),
+                        'admin.barang_keluars.*',
+                    ],
+
+                    ['Peminjaman', 'fa-hand-holding-hand', route('admin.peminjamans.index'), 'admin.peminjamans.*'],
+
+                    ['Pengembalian', 'fa-rotate-left', route('admin.pengembalians.index'), 'admin.pengembalians.*'],
+
+                    [
+                        'Pemeliharaan',
+                        'fa-screwdriver-wrench',
+                        route('admin.pemeliharaans.index'),
+                        'admin.pemeliharaans.*',
+                    ],
+                ];
+            @endphp
+
             <div class="space-y-1">
+                @foreach ($transactions as $item)
+                    <a href="{{ $item[2] }}"
+                        class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs transition-all duration-200
+                        {{ request()->routeIs($item[3])
+                            ? 'bg-blue-500/20 font-bold text-blue-300'
+                            : 'text-blue-100/70 hover:translate-x-1 hover:bg-white/10 hover:text-white' }}">
 
-                {{-- BARANG MASUK --}}
-                <a href="#"
-                    class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium text-slate-500 transition-all hover:translate-x-0.5 hover:bg-blue-50 hover:text-blue-600">
+                        <span
+                            class="flex h-8 w-8 items-center justify-center rounded-lg
+                            {{ request()->routeIs($item[3]) ? 'bg-blue-500/20' : 'bg-white/5 group-hover:bg-blue-500/20' }}">
 
-                    <i
-                        class="fa-solid fa-arrow-right-to-bracket w-4 text-center text-[11px] text-slate-400 group-hover:text-blue-500"></i>
+                            <i
+                                class="fa-solid {{ $item[1] }} text-xs text-blue-300/70 group-hover:text-blue-300"></i>
+                        </span>
 
-                    <span>Barang Masuk</span>
-
-                </a>
-
-
-                {{-- BARANG KELUAR --}}
-                <a href="#"
-                    class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium text-slate-500 transition-all hover:translate-x-0.5 hover:bg-blue-50 hover:text-blue-600">
-
-                    <i
-                        class="fa-solid fa-arrow-right-from-bracket w-4 text-center text-[11px] text-slate-400 group-hover:text-blue-500"></i>
-
-                    <span>Barang Keluar</span>
-
-                </a>
-
-
-                {{-- PEMINJAMAN --}}
-                <a href="#"
-                    class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium text-slate-500 transition-all hover:translate-x-0.5 hover:bg-blue-50 hover:text-blue-600">
-
-                    <i
-                        class="fa-solid fa-hand-holding-hand w-4 text-center text-[11px] text-slate-400 group-hover:text-blue-500"></i>
-
-                    <span>Peminjaman</span>
-
-                </a>
-
-
-                {{-- PENGEMBALIAN --}}
-                <a href="#"
-                    class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium text-slate-500 transition-all hover:translate-x-0.5 hover:bg-blue-50 hover:text-blue-600">
-
-                    <i
-                        class="fa-solid fa-rotate-left w-4 text-center text-[11px] text-slate-400 group-hover:text-blue-500"></i>
-
-                    <span>Pengembalian</span>
-
-                </a>
-
-
-                {{-- PEMELIHARAAN --}}
-                <a href="#"
-                    class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium text-slate-500 transition-all hover:translate-x-0.5 hover:bg-blue-50 hover:text-blue-600">
-
-                    <i
-                        class="fa-solid fa-screwdriver-wrench w-4 text-center text-[11px] text-slate-400 group-hover:text-blue-500"></i>
-
-                    <span>Pemeliharaan</span>
-
-                </a>
-
+                        <span>{{ $item[0] }}</span>
+                    </a>
+                @endforeach
             </div>
-
         </div>
 
-
-        {{-- ========================================= --}}
         {{-- LAPORAN & AKUN --}}
-        {{-- ========================================= --}}
-
         <div>
-
-            <p class="mb-2 px-3 text-[10px] font-extrabold uppercase tracking-[1.6px] text-slate-400">
-
-                Laporan &amp; Akun
-
+            <p class="mb-3 px-3 text-[10px] font-extrabold uppercase tracking-[1.6px] text-blue-300/60">
+                Laporan & Akun
             </p>
 
             <div class="space-y-1">
 
+                <a href="{{ route('admin.laporan_inventaris.index') }}"
+                    class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs transition-all
+                    {{ request()->routeIs('admin.laporan_inventaris.*')
+                        ? 'bg-blue-500/20 font-bold text-blue-300'
+                        : 'text-blue-100/70 hover:translate-x-1 hover:bg-white/10 hover:text-white' }}">
 
-                {{-- LAPORAN INVENTARIS --}}
-                <a href="#"
-                    class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium text-slate-500 transition-all hover:translate-x-0.5 hover:bg-blue-50 hover:text-blue-600">
+                    <span
+                        class="flex h-8 w-8 items-center justify-center rounded-lg
+                        {{ request()->routeIs('admin.laporan_inventaris.*') ? 'bg-blue-500/20' : 'bg-white/5 group-hover:bg-blue-500/20' }}">
 
-                    <i
-                        class="fa-solid fa-chart-column w-4 text-center text-[11px] text-slate-400 group-hover:text-blue-500"></i>
+                        <i class="fa-solid fa-chart-column text-xs text-blue-300"></i>
+                    </span>
 
-                    <span>Laporan Inventaris</span>
-
+                    Laporan Inventaris
                 </a>
 
-
-                {{-- KELOLA PENGGUNA --}}
                 <a href="{{ route('admin.users.index') }}"
-                    class="group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs transition-all duration-200
+                    class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs transition-all
                     {{ request()->routeIs('admin.users.*')
-                        ? 'bg-blue-50 font-bold text-blue-700'
-                        : 'font-medium text-slate-500 hover:translate-x-0.5 hover:bg-blue-50 hover:text-blue-600' }}">
+                        ? 'bg-blue-500/20 font-bold text-blue-300'
+                        : 'text-blue-100/70 hover:translate-x-1 hover:bg-white/10 hover:text-white' }}">
 
-                    @if (request()->routeIs('admin.users.*'))
-                        <span class="absolute inset-y-2 left-0 w-1 rounded-r-full bg-blue-600"></span>
-                    @endif
+                    <span
+                        class="flex h-8 w-8 items-center justify-center rounded-lg bg-white/5 group-hover:bg-blue-500/20">
+                        <i class="fa-solid fa-users text-xs text-blue-300"></i>
+                    </span>
 
-                    <i
-                        class="fa-solid fa-users w-4 text-center text-[11px]
-                        {{ request()->routeIs('admin.users.*') ? 'text-blue-600' : 'text-slate-400 group-hover:text-blue-500' }}"></i>
-
-                    <span class="flex-1">Kelola Pengguna</span>
-
+                    Kelola Pengguna
                 </a>
 
             </div>
-
         </div>
 
     </nav>
 
-
-    {{-- ========================================= --}}
-    {{-- FOOTER / PANDUAN --}}
-    {{-- ========================================= --}}
-
-    <div class="relative shrink-0 border-t border-blue-100 bg-white p-3">
+    {{-- FOOTER --}}
+    <div class="relative border-t border-white/10 bg-[#0B2147] p-4">
 
         <a href="{{ asset('docs/panduan-inventaris.docx') }}" target="_blank"
-            class="group flex items-center gap-3 rounded-xl border border-blue-100 bg-blue-50/70 px-3 py-3 transition-all duration-200 hover:border-blue-200 hover:bg-blue-50 hover:shadow-md hover:shadow-blue-100/60">
+            class="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 transition-all hover:border-blue-400/40 hover:bg-blue-500/10">
 
-            <span
-                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-blue-600 shadow-sm transition-transform group-hover:scale-105">
-
-                <i class="fa-regular fa-file-word text-sm"></i>
-
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/20 text-blue-300">
+                <i class="fa-regular fa-file-word"></i>
             </span>
 
-            <span class="min-w-0 flex-1">
-
-                <span class="block text-xs font-bold text-slate-700">
-
+            <span class="flex-1">
+                <span class="block text-xs font-bold text-white">
                     Panduan Penggunaan
-
                 </span>
 
-                <span class="mt-0.5 block text-[10px] text-slate-400">
-
+                <span class="mt-1 block text-[10px] text-blue-200/50">
                     Buka dokumentasi
-
                 </span>
-
             </span>
 
             <i
-                class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 transition-colors group-hover:text-blue-600"></i>
-
+                class="fa-solid fa-arrow-up-right-from-square text-[10px] text-blue-300/50 group-hover:text-blue-300"></i>
         </a>
 
-
-        <p class="mt-3 text-center text-[9px] font-medium tracking-wide text-slate-400">
-
+        <p class="mt-4 text-center text-[9px] font-medium tracking-wide text-blue-200/40">
             &copy; {{ date('Y') }} Inventaris SMAKNIS
-
         </p>
 
     </div>

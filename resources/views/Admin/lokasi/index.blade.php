@@ -136,7 +136,7 @@
                             <th class="px-4 py-3.5">Kode Lokasi</th>
                             <th class="px-4 py-3.5">Nama Ruangan</th>
                             <th class="px-4 py-3.5">Penanggung Jawab</th>
-                            <th class="px-4 py-3.5">Keterangan Lokasi</th>
+                            <th class="px-4 py-3.5">Keterangan</th>
                             <th class="w-24 px-4 py-3.5 text-center">
                                 Aksi
                             </th>

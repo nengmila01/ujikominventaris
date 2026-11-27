@@ -1,267 +1,326 @@
 @extends('layouts.app2')
 
 @section('content')
-<div class="space-y-6">
 
-    <!-- Hero Welcome Banner Interaktif -->
-    <div class="relative overflow-hidden bg-gradient-to-r from-brand-600 via-indigo-600 to-blue-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-brand-500/20">
-        <!-- Glow Effect Elements -->
-        <div class="absolute -top-16 -right-16 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-16 -left-16 w-80 h-80 bg-indigo-400/20 rounded-full blur-3xl pointer-events-none"></div>
+    {{-- Tentukan prefix rute secara dinamis (admin atau petugas) --}}
+    @php
+        $routePrefix = request()->routeIs('petugas.*') ? 'petugas' : 'admin';
+    @endphp
 
-        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <!-- Text & Welcome Area -->
-            <div class="max-w-2xl">
-                <!-- Top Badges Row -->
-                <div class="flex flex-wrap items-center gap-2 mb-3">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white/15 text-white backdrop-blur-md border border-white/20">
-                        <i class="fa-solid fa-clipboard-check text-amber-300"></i> PANEL OPERASIONAL PETUGAS
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-400/20 text-emerald-200 backdrop-blur-md border border-emerald-400/30">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Sistem Live
-                    </span>
+    <div class="min-h-screen bg-[#edf2f8] p-4 sm:p-6 lg:p-8">
+
+        {{-- HEADER PUSAT KENDALI --}}
+        <div class="relative mb-7 overflow-hidden rounded-[22px] bg-[#101f3c] p-5 text-white shadow-xl sm:p-6">
+
+            <div class="absolute -right-12 -top-24 h-64 w-64 rounded-full border-[30px] border-blue-400/10"></div>
+            <div class="absolute -bottom-32 right-40 h-56 w-56 rounded-full bg-blue-500/10 blur-3xl"></div>
+
+            <div class="relative z-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
+
+                <div>
+                    <div class="mb-3 flex items-center gap-2">
+                        <div class="h-2 w-2 rounded-full bg-cyan-400"></div>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-200">
+                            SISTEM INVENTARIS SMAKNIS
+                        </span>
+                    </div>
+
+                    <h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">
+                        Pusat Kendali Petugas<span class="text-cyan-400">.</span>
+                    </h1>
+
+                    <p class="mt-2 max-w-lg text-xs leading-relaxed text-slate-300 sm:text-sm">
+                        Selamat datang kembali,
+                        <span class="font-bold text-white">
+                            {{ Auth::user()->nama_lengkap ?? Auth::user()->name ?? 'Petugas' }}
+                        </span>.
+                        Kelola aktivitas dan pantau kondisi inventaris sekolah melalui halaman operasional.
+                    </p>
                 </div>
 
-                <!-- Greeting Header -->
-                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
-                    Selamat Datang, <span class="text-amber-300 underline decoration-amber-300/40 decoration-wavy decoration-2">{{ Auth::user()->name ?? 'Petugas Inventaris' }}</span>! 👋
-                </h1>
+                <div class="flex flex-wrap items-center gap-3">
 
-                <p class="text-sm text-indigo-100 mt-2.5 leading-relaxed">
-                    Kelola registrasi barang baru, verifikasi permohonan peminjaman dari guru & siswa, serta pantau pengembalian inventaris sekolah secara cepat dan teratur.
+                    <div class="rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 backdrop-blur">
+                        <p class="text-[9px] font-semibold uppercase tracking-widest text-blue-200">
+                            Tanggal Hari Ini
+                        </p>
+                        <p class="mt-1 text-sm font-bold">
+                            {{ \Carbon\Carbon::now()->translatedFormat('d F Y') }}
+                        </p>
+                        <p class="mt-1 text-[11px] text-slate-400">
+                            {{ \Carbon\Carbon::now()->translatedFormat('l') }}
+                        </p>
+                    </div>
+
+                    <div class="flex h-[58px] w-[58px] items-center justify-center rounded-lg border border-blue-400/20 bg-blue-500/20 text-2xl text-cyan-300">
+                        <i class="fa-solid fa-cubes-stacked"></i>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="relative z-10 mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3">
+                <p class="text-[11px] text-slate-400">
+                    <i class="fa-solid fa-shield-halved mr-2 text-cyan-400"></i>
+                    Sistem Informasi Manajemen Aset Sekolah
                 </p>
 
-                <!-- Action Buttons -->
-                <div class="flex flex-wrap items-center gap-3 mt-6">
-                    <a href="#" class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-brand-600 hover:bg-slate-50 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
-                        <i class="fa-solid fa-boxes-packing mr-2 text-sm"></i> Input Barang Masuk
-                    </a>
-                    <a href="#" class="inline-flex items-center px-4 py-2.5 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 text-white backdrop-blur-md transition-all border border-white/20">
-                        <i class="fa-solid fa-clock-rotate-left mr-2 text-sm"></i> Verifikasi Pinjaman
-                    </a>
-                </div>
+                <p class="text-[10px] font-semibold tracking-wider text-blue-200">
+                    PANEL PETUGAS
+                </p>
             </div>
+        </div>
 
-            <!-- Right Quick Info Widget -->
-            <div class="lg:shrink-0 flex flex-row lg:flex-col gap-3 justify-between bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15 text-xs">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-amber-300 font-bold">
-                        <i class="fa-solid fa-calendar-day"></i>
-                    </div>
+
+        {{-- DASHBOARD UTAMA --}}
+        <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
+
+            {{-- PANEL STATISTIK --}}
+            <div class="overflow-hidden rounded-[22px] bg-white shadow-sm xl:col-span-2">
+
+                <div class="flex flex-col justify-between gap-3 border-b border-slate-100 p-6 sm:flex-row sm:items-center">
+
                     <div>
-                        <span class="text-[10px] text-indigo-200 block font-medium">HARI & TANGGAL</span>
-                        <span class="font-bold text-white">{{ \Carbon\Carbon::now()->translatedFormat('l, d M Y') }}</span>
+                        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-600">
+                            Ringkasan
+                        </p>
+                        <h2 class="mt-1 text-xl font-extrabold text-[#172b4d]">
+                            Ringkasan Sistem
+                        </h2>
+                        <p class="mt-1 text-xs text-slate-400">
+                            Statistik keseluruhan inventaris sekolah.
+                        </p>
+                    </div>
+
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#edf3ff] text-blue-600">
+                        <i class="fa-solid fa-chart-pie text-lg"></i>
                     </div>
                 </div>
-                <div class="hidden sm:block lg:block border-t border-white/10 my-0.5"></div>
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-emerald-300 font-bold">
-                        <i class="fa-solid fa-id-badge"></i>
-                    </div>
-                    <div>
-                        <span class="text-[10px] text-indigo-200 block font-medium">HAK AKSES</span>
-                        <span class="font-bold text-white capitalize">{{ Auth::user()->role->nama ?? 'Petugas Lapangan' }}</span>
-                    </div>
-                </div>
-            </div>
-        </div>
 
-        <!-- Watermark Background Icon -->
-        <i class="fa-solid fa-clipboard-check absolute -bottom-10 -right-8 text-9xl text-white/10 pointer-events-none transform -rotate-12"></i>
-    </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2">
 
-    <!-- Ringkasan Kartu Statistik (4 Key Stat Cards) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-
-        <!-- Card 1: Total Barang -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all duration-200 group">
-            <div class="flex items-center justify-between">
-                <div>
-                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">TOTAL BARANG</span>
-                    <h3 class="text-3xl font-extrabold text-slate-800 mt-1">{{ $stats['total_barang'] ?? 128 }}</h3>
-                </div>
-                <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
-                    <i class="fa-solid fa-boxes-stacked"></i>
-                </div>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span class="font-medium text-brand-600 flex items-center gap-1">
-                    <i class="fa-solid fa-circle-check"></i> Tersedia
-                </span>
-                <span class="text-slate-400">Di Sistem</span>
-            </div>
-        </div>
-
-        <!-- Card 2: Peminjaman Aktif -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all duration-200 group">
-            <div class="flex items-center justify-between">
-                <div>
-                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">PEMINJAMAN AKTIF</span>
-                    <h3 class="text-3xl font-extrabold text-slate-800 mt-1">{{ $stats['total_pinjam'] ?? 24 }}</h3>
-                </div>
-                <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
-                    <i class="fa-solid fa-hand-holding"></i>
-                </div>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span class="font-medium text-amber-600 flex items-center gap-1">
-                    <i class="fa-solid fa-clock"></i> Dipinjam
-                </span>
-                <span class="text-slate-400">Belum Kembali</span>
-            </div>
-        </div>
-
-        <!-- Card 3: Perlu Verifikasi -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all duration-200 group">
-            <div class="flex items-center justify-between">
-                <div>
-                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">PERLU VERIFIKASI</span>
-                    <h3 class="text-3xl font-extrabold text-slate-800 mt-1">{{ $stats['perlu_proses'] ?? 5 }}</h3>
-                </div>
-                <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
-                    <i class="fa-solid fa-clock-rotate-left"></i>
-                </div>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span class="font-medium text-rose-600 flex items-center gap-1">
-                    <i class="fa-solid fa-triangle-exclamation"></i> Menunggu
-                </span>
-                <span class="text-slate-400">Persetujuan</span>
-            </div>
-        </div>
-
-        <!-- Card 4: Selesai / Pengembalian -->
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-all duration-200 group">
-            <div class="flex items-center justify-between">
-                <div>
-                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">PENGEMBALIAN</span>
-                    <h3 class="text-3xl font-extrabold text-slate-800 mt-1">{{ $stats['selesai'] ?? 89 }}</h3>
-                </div>
-                <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
-                    <i class="fa-solid fa-circle-check"></i>
-                </div>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span class="font-medium text-emerald-600 flex items-center gap-1">
-                    <i class="fa-solid fa-arrow-trend-up"></i> Selesai
-                </span>
-                <span class="text-slate-400">Transaksi</span>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- Quick Menu Shortcut Bar (Petugas Actions) -->
-    <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
-        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2">
-            <i class="fa-solid fa-bolt text-amber-500"></i> Pintasan Operasional
-        </h3>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <a href="#" class="p-3.5 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-200/70 hover:border-brand-200 transition-all flex items-center gap-3 group">
-                <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center group-hover:scale-105 transition-transform">
-                    <i class="fa-solid fa-boxes-packing text-sm"></i>
-                </div>
-                <div>
-                    <p class="text-xs font-bold text-slate-700 group-hover:text-brand-600 transition-colors">Barang Masuk</p>
-                    <p class="text-[10px] text-slate-400">Catat item baru</p>
-                </div>
-            </a>
-
-            <a href="#" class="p-3.5 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-200/70 hover:border-brand-200 transition-all flex items-center gap-3 group">
-                <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center group-hover:scale-105 transition-transform">
-                    <i class="fa-solid fa-clipboard-list text-sm"></i>
-                </div>
-                <div>
-                    <p class="text-xs font-bold text-slate-700 group-hover:text-brand-600 transition-colors">Verifikasi Pinjam</p>
-                    <p class="text-[10px] text-slate-400">Setujui/Tolak</p>
-                </div>
-            </a>
-
-            <a href="#" class="p-3.5 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-200/70 hover:border-brand-200 transition-all flex items-center gap-3 group">
-                <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center group-hover:scale-105 transition-transform">
-                    <i class="fa-solid fa-right-left text-sm"></i>
-                </div>
-                <div>
-                    <p class="text-xs font-bold text-slate-700 group-hover:text-brand-600 transition-colors">Pengembalian</p>
-                    <p class="text-[10px] text-slate-400">Terima fisik barang</p>
-                </div>
-            </a>
-
-            <a href="#" class="p-3.5 rounded-xl bg-slate-50 hover:bg-brand-50 border border-slate-200/70 hover:border-brand-200 transition-all flex items-center gap-3 group">
-                <div class="w-9 h-9 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center group-hover:scale-105 transition-transform">
-                    <i class="fa-solid fa-wrench text-sm"></i>
-                </div>
-                <div>
-                    <p class="text-xs font-bold text-slate-700 group-hover:text-brand-600 transition-colors">Pemeliharaan</p>
-                    <p class="text-[10px] text-slate-400">Cek barang rusak</p>
-                </div>
-            </a>
-        </div>
-    </div>
-
-    <!-- Tabel Permohonan / Permintaan Terbaru -->
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-        <div class="p-5 sm:p-6 border-b border-slate-100 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
-                    <i class="fa-solid fa-clock-rotate-left text-base"></i>
-                </div>
-                <div>
-                    <h2 class="text-base font-bold text-slate-800">Permohonan Peminjaman Terbaru</h2>
-                    <p class="text-xs text-slate-400">Daftar transaksi yang perlu segera ditindaklanjuti</p>
-                </div>
-            </div>
-            <a href="#" class="inline-flex items-center text-xs font-bold text-brand-600 hover:text-brand-700 gap-1.5 transition">
-                <span>Lihat Semua</span>
-                <i class="fa-solid fa-arrow-right text-[10px]"></i>
-            </a>
-        </div>
-
-        <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm border-collapse">
-                <thead>
-                    <tr class="bg-slate-50/75 border-b border-slate-100 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                        <th class="px-6 py-3.5">Kode / Peminjam</th>
-                        <th class="px-6 py-3.5">Barang</th>
-                        <th class="px-6 py-3.5">Tanggal Pinjam</th>
-                        <th class="px-6 py-3.5">Status</th>
-                        <th class="px-6 py-3.5 text-center w-28">Aksi</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 text-sm">
-                    <tr class="hover:bg-slate-50/50 transition-colors">
-                        <td class="px-6 py-4">
-                            <div class="font-bold text-slate-800">REQ-001</div>
-                            <div class="text-xs text-slate-400">Ahmad Dahlan (Siswa)</div>
-                        </td>
-                        <td class="px-6 py-4">
-                            <div class="font-semibold text-slate-700">Laptop Asus ProBook</div>
-                            <div class="text-xs text-slate-400">Jumlah: 1 Unit</div>
-                        </td>
-                        <td class="px-6 py-4 text-xs font-medium text-slate-500">
-                            15 Okt 2026
-                        </td>
-                        <td class="px-6 py-4">
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-amber-700 bg-amber-50 rounded-full border border-amber-200/60">
-                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                                Menunggu
+                    {{-- TOTAL BARANG --}}
+                    <div class="border-b border-slate-100 p-6 transition hover:bg-blue-50/40 sm:border-r">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                                Aset Terdaftar
                             </span>
-                        </td>
-                        <td class="px-6 py-4 text-center">
-                            <div class="flex items-center justify-center space-x-1.5">
-                                <button type="button" title="Setujui" class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white transition-colors flex items-center justify-center shadow-sm">
-                                    <i class="fa-solid fa-check text-xs"></i>
-                                </button>
-                                <button type="button" title="Tolak" class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white transition-colors flex items-center justify-center shadow-sm">
-                                    <i class="fa-solid fa-xmark text-xs"></i>
-                                </button>
+                            <i class="fa-solid fa-boxes-stacked text-blue-600"></i>
+                        </div>
+
+                        <div class="mt-5 flex items-end gap-3">
+                            <h3 class="text-4xl font-extrabold tracking-tight text-[#172b4d]">
+                                {{ number_format($totalBarang ?? 0) }}
+                            </h3>
+                            <span class="mb-1 text-xs text-slate-400">Barang</span>
+                        </div>
+
+                        <div class="mt-5 flex items-center gap-2">
+                            <div class="h-1.5 w-1.5 rounded-full bg-blue-500"></div>
+                            <p class="text-xs text-slate-400">Total aset dalam database</p>
+                        </div>
+                    </div>
+
+
+                    {{-- TOTAL PEMINJAMAN --}}
+                    <div class="border-b border-slate-100 p-6 transition hover:bg-indigo-50/40">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                                Total Transaksi
+                            </span>
+                            <i class="fa-solid fa-file-invoice text-indigo-600"></i>
+                        </div>
+
+                        <div class="mt-5 flex items-end gap-3">
+                            <h3 class="text-4xl font-extrabold tracking-tight text-[#172b4d]">
+                                {{ number_format($totalPeminjaman ?? 0) }}
+                            </h3>
+                            <span class="mb-1 text-xs text-slate-400">Peminjaman</span>
+                        </div>
+
+                        <div class="mt-5 flex items-center gap-2">
+                            <div class="h-1.5 w-1.5 rounded-full bg-indigo-500"></div>
+                            <p class="text-xs text-slate-400">Seluruh transaksi tercatat</p>
+                        </div>
+                    </div>
+
+
+                    {{-- SEDANG DIPINJAM --}}
+                    <div class="p-6 transition hover:bg-amber-50/40 sm:border-r sm:border-slate-100">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                                Peminjaman Aktif
+                            </span>
+                            <i class="fa-solid fa-clock text-amber-600"></i>
+                        </div>
+
+                        <div class="mt-5 flex items-end gap-3">
+                            <h3 class="text-4xl font-extrabold tracking-tight text-amber-600">
+                                {{ number_format($sedangDipinjam ?? 0) }}
+                            </h3>
+                            <span class="mb-1 text-xs text-slate-400">Barang</span>
+                        </div>
+
+                        <div class="mt-5 flex items-center gap-2">
+                            <div class="h-1.5 w-1.5 rounded-full bg-amber-500"></div>
+                            <p class="text-xs text-slate-400">Belum dikembalikan</p>
+                        </div>
+                    </div>
+
+
+                    {{-- TOTAL PENGGUNA ATAU OPERASIONAL LAIN --}}
+                    <div class="p-6 transition hover:bg-emerald-50/40">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                                Pengembalian Selesai
+                            </span>
+                            <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                        </div>
+
+                        <div class="mt-5 flex items-end gap-3">
+                            <h3 class="text-4xl font-extrabold tracking-tight text-[#172b4d]">
+                                {{ number_format($selesai ?? 0) }}
+                            </h3>
+                            <span class="mb-1 text-xs text-slate-400">Transaksi</span>
+                        </div>
+
+                        <div class="mt-5 flex items-center gap-2">
+                            <div class="h-1.5 w-1.5 rounded-full bg-emerald-500"></div>
+                            <p class="text-xs text-slate-400">Barang sudah kembali</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="border-t border-slate-100 bg-[#f8faff] px-6 py-4">
+                    <p class="text-xs text-slate-500">
+                        <i class="fa-solid fa-circle-info mr-2 text-blue-500"></i>
+                        Data statistik operasional petugas inventaris.
+                    </p>
+                </div>
+
+            </div>
+
+
+            {{-- PROFIL DAN KONDISI --}}
+            <div class="flex flex-col gap-5">
+
+                {{-- PROFIL PETUGAS --}}
+                <div class="overflow-hidden rounded-[22px] bg-white shadow-sm">
+
+                    <div class="bg-[#172b4d] p-5 text-white">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-200">
+                            Informasi Akun
+                        </p>
+
+                        <div class="mt-5 flex items-center gap-3">
+                            <div class="flex h-14 w-14 items-center justify-center rounded-full border-2 border-white/20 bg-blue-500 text-xl font-bold">
+                                {{ strtoupper(substr(Auth::user()->nama_lengkap ?? Auth::user()->name ?? 'P', 0, 1)) }}
                             </div>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+
+                            <div class="min-w-0">
+                                <h3 class="truncate font-bold">
+                                    {{ Auth::user()->nama_lengkap ?? Auth::user()->name ?? 'Petugas' }}
+                                </h3>
+                                <p class="mt-1 text-xs text-blue-200">
+                                    Petugas Inventaris SMAKNIS
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 p-5">
+
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                                Nama Pengguna
+                            </p>
+                            <p class="mt-1 text-sm font-semibold text-slate-700">
+                                {{ Auth::user()->username ?? Auth::user()->name ?? '-' }}
+                            </p>
+                        </div>
+
+                        <div class="border-t border-slate-100 pt-3">
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                                Alamat Email
+                            </p>
+                            <p class="mt-1 break-all text-sm font-semibold text-slate-700">
+                                {{ Auth::user()->email ?? '-' }}
+                            </p>
+                        </div>
+
+                        <div class="border-t border-slate-100 pt-3">
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                                Hak Akses
+                            </p>
+                            <span class="mt-2 inline-flex rounded-md bg-blue-50 px-3 py-1.5 text-xs font-bold capitalize text-blue-700">
+                                <i class="fa-solid fa-shield-halved mr-2"></i>
+                                Petugas
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                {{-- PERINGATAN KONDISI BARANG --}}
+                <div class="rounded-[22px] border border-red-100 bg-white p-5 shadow-sm">
+
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-red-500">
+                                Pemantauan Aset
+                            </p>
+                            <h3 class="mt-1 font-extrabold text-[#172b4d]">
+                                Perhatian Inventaris
+                            </h3>
+                        </div>
+
+                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-500">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 flex items-center justify-between rounded-xl bg-red-50/70 p-4">
+                        <div>
+                            <p class="text-xs font-semibold text-slate-600">
+                                Barang Rusak
+                            </p>
+                            <p class="mt-2 text-3xl font-extrabold text-red-600">
+                                {{ number_format($barangRusak ?? 0) }}
+                            </p>
+                        </div>
+
+                        <div class="text-right">
+                            <i class="fa-solid fa-box-open text-2xl text-red-300"></i>
+                            <p class="mt-2 text-[10px] font-bold text-red-500">
+                                PERLU DIPERIKSA
+                            </p>
+                        </div>
+                    </div>
+
+                    <p class="mt-4 text-xs leading-relaxed text-slate-400">
+                        Perhatikan kondisi barang dan lakukan pelaporan apabila terdapat inventaris yang mengalami kerusakan.
+                    </p>
+
+                </div>
+
+            </div>
+
         </div>
+
+
+        {{-- BAGIAN BAWAH --}}
+        <div class="mt-7 flex flex-col justify-between gap-2 border-t border-slate-200 py-5 text-center text-xs text-slate-400 sm:flex-row sm:text-left">
+            <p class="font-semibold text-slate-500">
+                SISTEM MANAJEMEN INVENTARIS SMAKNIS
+            </p>
+
+            <p>
+                &copy; {{ date('Y') }} Hak Cipta Dilindungi.
+            </p>
+        </div>
+
     </div>
 
-</div>
 @endsection

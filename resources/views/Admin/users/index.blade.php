@@ -1,9 +1,10 @@
 @extends('layouts.app')
 
 @section('content')
+
 <div class="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
 
-    {{-- Header --}}
+    {{-- HEADER --}}
     <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
             <h1 class="text-2xl font-bold text-gray-800">Direktori Pengguna</h1>
@@ -19,7 +20,7 @@
         </a>
     </div>
 
-    {{-- Notifikasi --}}
+    {{-- NOTIFIKASI --}}
     @if (session('success'))
         <div class="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
             <i class="fa-solid fa-circle-check mr-2"></i>
@@ -34,7 +35,7 @@
         </div>
     @endif
 
-    {{-- Pencarian dan Filter --}}
+    {{-- PENCARIAN DAN FILTER --}}
     <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
         <form action="{{ route('admin.users.index') }}" method="GET"
               class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -43,8 +44,10 @@
                 <label for="search" class="mb-2 block text-sm font-medium text-gray-700">
                     Cari Pengguna
                 </label>
+
                 <div class="relative">
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+
                     <input
                         type="text"
                         id="search"
@@ -59,12 +62,16 @@
                 <label for="role" class="mb-2 block text-sm font-medium text-gray-700">
                     Role
                 </label>
+
                 <select id="role" name="role"
                         class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100">
+
                     <option value="">Semua Role</option>
+
                     <option value="admin" @selected(request('role') === 'admin')>
                         Admin
                     </option>
+
                     <option value="petugas" @selected(request('role') === 'petugas')>
                         Petugas
                     </option>
@@ -75,12 +82,16 @@
                 <label for="status" class="mb-2 block text-sm font-medium text-gray-700">
                     Status
                 </label>
+
                 <select id="status" name="status"
                         class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100">
+
                     <option value="">Semua Status</option>
+
                     <option value="aktif" @selected(request('status') === 'aktif')>
                         Aktif
                     </option>
+
                     <option value="nonaktif" @selected(request('status') === 'nonaktif')>
                         Nonaktif
                     </option>
@@ -102,10 +113,12 @@
         </form>
     </div>
 
-    {{-- Tabel Pengguna --}}
+    {{-- TABEL PENGGUNA --}}
     <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+
         <div class="flex items-center justify-between border-b border-gray-200 px-5 py-4">
             <h2 class="font-semibold text-gray-800">Daftar Pengguna</h2>
+
             <span class="text-sm text-gray-500">
                 {{ $users->total() }} pengguna
             </span>
@@ -113,7 +126,8 @@
 
         <div class="overflow-x-auto">
             <table class="w-full min-w-[850px] text-left text-sm">
-                <thead class="bg-gray-50 text-xs uppercase tracking-wider text-gray-500">
+
+                <thead class="bg-[#243b64] text-xs uppercase tracking-wider text-white">
                     <tr>
                         <th class="px-5 py-4">Pengguna</th>
                         <th class="px-5 py-4">Username</th>
@@ -125,10 +139,15 @@
                 </thead>
 
                 <tbody class="divide-y divide-gray-100">
+
                     @forelse ($users as $user)
-                        <tr class="transition hover:bg-gray-50">
+
+                        <tr class="transition hover:bg-blue-50/40">
+
+                            {{-- FOTO DAN NAMA --}}
                             <td class="px-5 py-4">
                                 <div class="flex items-center gap-3">
+
                                     @if ($user->foto)
                                         <img
                                             src="{{ \Illuminate\Support\Facades\Storage::url($user->foto) }}"
@@ -144,21 +163,26 @@
                                         <p class="font-semibold text-gray-800">
                                             {{ $user->nama_lengkap }}
                                         </p>
+
                                         <p class="text-xs text-gray-500">
                                             {{ $user->email }}
                                         </p>
                                     </div>
+
                                 </div>
                             </td>
 
+                            {{-- USERNAME --}}
                             <td class="px-5 py-4 text-gray-600">
                                 {{ $user->username }}
                             </td>
 
+                            {{-- KONTAK --}}
                             <td class="px-5 py-4 text-gray-600">
                                 {{ $user->no_whatsapp ?: '-' }}
                             </td>
 
+                            {{-- ROLE --}}
                             <td class="px-5 py-4">
                                 @if ($user->role === 'admin')
                                     <span class="rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold text-purple-700">
@@ -171,6 +195,7 @@
                                 @endif
                             </td>
 
+                            {{-- STATUS --}}
                             <td class="px-5 py-4">
                                 @if ($user->status === 'aktif')
                                     <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
@@ -183,8 +208,10 @@
                                 @endif
                             </td>
 
+                            {{-- AKSI --}}
                             <td class="px-5 py-4">
                                 <div class="flex items-center justify-center gap-2">
+
                                     <a href="{{ route('admin.users.edit', $user) }}"
                                        title="Edit pengguna"
                                        class="rounded-lg border border-amber-200 p-2 text-amber-600 transition hover:bg-amber-50">
@@ -192,45 +219,136 @@
                                     </a>
 
                                     @if (auth()->id() !== $user->id)
-                                        <form action="{{ route('admin.users.destroy', $user) }}"
-                                              method="POST"
-                                              onsubmit="return confirm('Yakin ingin menghapus pengguna ini?')">
-                                            @csrf
-                                            @method('DELETE')
 
-                                            <button type="submit"
-                                                    title="Hapus pengguna"
-                                                    class="rounded-lg border border-red-200 p-2 text-red-600 transition hover:bg-red-50">
-                                                <i class="fa-solid fa-trash"></i>
-                                            </button>
-                                        </form>
+                                        <button
+                                            type="button"
+                                            onclick="bukaModalHapus('{{ route('admin.users.destroy', $user) }}', @js($user->nama_lengkap))"
+                                            title="Hapus pengguna"
+                                            class="rounded-lg border border-red-200 p-2 text-red-600 transition hover:bg-red-50">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+
                                     @else
+
                                         <span title="Akun yang sedang digunakan tidak dapat dihapus"
                                               class="cursor-not-allowed rounded-lg border border-gray-200 p-2 text-gray-300">
                                             <i class="fa-solid fa-lock"></i>
                                         </span>
+
                                     @endif
+
                                 </div>
                             </td>
+
                         </tr>
+
                     @empty
+
                         <tr>
                             <td colspan="6" class="px-5 py-12 text-center">
                                 <i class="fa-solid fa-users mb-3 text-3xl text-gray-300"></i>
-                                <p class="font-medium text-gray-600">Pengguna tidak ditemukan</p>
+
+                                <p class="font-medium text-gray-600">
+                                    Pengguna tidak ditemukan
+                                </p>
+
                                 <p class="mt-1 text-sm text-gray-400">
                                     Coba ubah kata pencarian atau filter.
                                 </p>
                             </td>
                         </tr>
+
                     @endforelse
+
                 </tbody>
             </table>
         </div>
 
+        {{-- PAGINATION --}}
         <div class="border-t border-gray-200 px-5 py-4">
             {{ $users->links() }}
         </div>
+
     </div>
 </div>
+
+
+{{-- MODAL KONFIRMASI HAPUS --}}
+<div id="modalHapus"
+     class="fixed inset-0 z-[9999] hidden items-center justify-center bg-black/50 px-4 backdrop-blur-sm">
+
+    <div class="w-full max-w-md rounded-2xl bg-white p-7 text-center shadow-2xl">
+
+        {{-- ICON PERINGATAN --}}
+        <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
+            <i class="fa-solid fa-exclamation text-2xl text-red-600"></i>
+        </div>
+
+        <h2 class="text-xl font-bold text-slate-800">
+            Hapus Pengguna?
+        </h2>
+
+        <p class="mt-2 text-sm leading-relaxed text-slate-500">
+            Apakah kamu yakin ingin menghapus pengguna
+            <span id="namaPengguna" class="font-semibold text-slate-700"></span>?
+            Data yang dihapus tidak dapat dikembalikan.
+        </p>
+
+        {{-- TOMBOL MODAL --}}
+        <div class="mt-7 flex justify-center gap-3">
+
+            <button type="button"
+                    onclick="tutupModalHapus()"
+                    class="rounded-lg border border-slate-300 px-6 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
+                Batal
+            </button>
+
+            <form id="formHapus" method="POST">
+                @csrf
+                @method('DELETE')
+
+                <button type="submit"
+                        class="rounded-lg bg-red-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-red-700">
+                    Ya, Hapus
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+</div>
+
+
+{{-- JAVASCRIPT MODAL --}}
+<script>
+    function bukaModalHapus(url, nama) {
+        document.getElementById('formHapus').action = url;
+        document.getElementById('namaPengguna').textContent = nama;
+
+        const modal = document.getElementById('modalHapus');
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function tutupModalHapus() {
+        const modal = document.getElementById('modalHapus');
+
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    document.getElementById('modalHapus').addEventListener('click', function(event) {
+        if (event.target === this) {
+            tutupModalHapus();
+        }
+    });
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            tutupModalHapus();
+        }
+    });
+</script>
+
 @endsection
