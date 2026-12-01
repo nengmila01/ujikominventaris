@@ -31,9 +31,9 @@
 
     {{-- NOTIFIKASI SUKSES --}}
     @if(session('success'))
-        <div class="mb-5 flex items-center gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700">
+        <div class="mb-6 flex items-center gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700">
             <i class="fa-solid fa-circle-check text-lg"></i>
-            {{ session('success') }}
+            <span>{{ session('success') }}</span>
         </div>
     @endif
 
@@ -217,16 +217,18 @@
                             <td class="px-3 py-4">
                                 <div class="flex items-center justify-center gap-2">
 
+                                    {{-- EDIT --}}
                                     <a href="{{ route('petugas.pengembalians.edit', $item->id) }}"
                                        class="rounded-lg bg-yellow-50 px-3 py-2 text-yellow-600 transition hover:bg-yellow-100"
                                        title="Edit">
                                         <i class="fa-solid fa-pen-to-square"></i>
                                     </a>
 
+                                    {{-- HAPUS --}}
                                     <button type="button"
-                                            onclick="openDeleteModal('{{ route('petugas.pengembalians.destroy', $item->id) }}')"
-                                            class="rounded-lg bg-red-50 px-3 py-2 text-red-600 transition hover:bg-red-100"
-                                            title="Hapus">
+                                        onclick="openDeleteModal('{{ route('petugas.pengembalians.destroy', $item->id) }}')"
+                                        class="rounded-lg bg-red-50 px-3 py-2 text-red-600 transition hover:bg-red-100"
+                                        title="Hapus">
                                         <i class="fa-solid fa-trash"></i>
                                     </button>
 
@@ -270,54 +272,56 @@
 
 </div>
 
-{{-- MODAL HAPUS --}}
+
+{{-- MODAL KONFIRMASI HAPUS --}}
 <div id="deleteModal"
-     class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+     class="fixed inset-0 z-[9999] hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
 
-    <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+    <div id="deleteModalContent"
+         class="w-full max-w-md scale-90 rounded-2xl bg-white p-8 text-center opacity-0 shadow-2xl transition-all duration-300">
 
-        <div class="mb-4 flex items-center gap-3">
-            <div class="rounded-full bg-red-50 p-3 text-red-600">
-                <i class="fa-solid fa-trash text-xl"></i>
-            </div>
-
-            <div>
-                <h3 class="text-lg font-bold text-slate-800">
-                    Hapus Pengembalian?
-                </h3>
-                <p class="text-sm text-slate-500">
-                    Konfirmasi penghapusan data.
-                </p>
-            </div>
+        {{-- ICON HAPUS --}}
+        <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-red-50">
+            <i class="fa-solid fa-trash-can text-2xl text-red-600"></i>
         </div>
 
-        <p class="mb-6 text-sm text-slate-600">
+        {{-- JUDUL --}}
+        <h2 class="mb-2 text-xl font-bold text-slate-800">
+            Hapus Pengembalian?
+        </h2>
+
+        {{-- DESKRIPSI --}}
+        <p class="mb-7 text-sm leading-6 text-slate-500">
             Apakah kamu yakin ingin menghapus data pengembalian ini?
-            Tindakan ini akan membatalkan pencatatan pengembalian barang.
+            Data yang sudah dihapus tidak dapat dikembalikan.
         </p>
 
-        <div class="flex justify-end gap-3">
+        {{-- TOMBOL --}}
+        <div class="flex items-center justify-center gap-3">
 
+            {{-- BATAL --}}
             <button type="button"
-                    onclick="closeDeleteModal()"
-                    class="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-100">
+                onclick="closeDeleteModal()"
+                class="rounded-xl border border-slate-300 px-6 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100">
                 Batal
             </button>
 
+            {{-- YA, HAPUS --}}
             <form id="deleteForm" method="POST">
                 @csrf
                 @method('DELETE')
 
                 <button type="submit"
-                        class="rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700">
+                    class="flex items-center gap-2 rounded-xl bg-red-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700">
+                    <i class="fa-solid fa-trash-can"></i>
                     Ya, Hapus
                 </button>
             </form>
 
         </div>
-
     </div>
 </div>
+
 
 {{-- JAVASCRIPT MODAL --}}
 <script>
@@ -325,19 +329,43 @@
         document.getElementById('deleteForm').action = url;
 
         const modal = document.getElementById('deleteModal');
+        const content = document.getElementById('deleteModalContent');
+
         modal.classList.remove('hidden');
         modal.classList.add('flex');
+
+        requestAnimationFrame(() => {
+            content.classList.remove('scale-90', 'opacity-0');
+            content.classList.add('scale-100', 'opacity-100');
+        });
     }
 
     function closeDeleteModal() {
         const modal = document.getElementById('deleteModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+        const content = document.getElementById('deleteModalContent');
+
+        content.classList.remove('scale-100', 'opacity-100');
+        content.classList.add('scale-90', 'opacity-0');
+
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }, 300);
     }
 
     document.getElementById('deleteModal').addEventListener('click', function(event) {
         if (event.target === this) {
             closeDeleteModal();
+        }
+    });
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            const modal = document.getElementById('deleteModal');
+
+            if (!modal.classList.contains('hidden')) {
+                closeDeleteModal();
+            }
         }
     });
 </script>
